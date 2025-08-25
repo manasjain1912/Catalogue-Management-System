@@ -1,0 +1,63 @@
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { UserStorageService } from '../../services/storage/user-storage.service';
+
+const BASIC_URL="http://localhost:8080/";
+@Injectable({
+  providedIn: 'root'
+})
+export class UserService {
+
+  constructor(private http: HttpClient) { }
+  getAllProducts(): Observable<any>{
+
+    return this.http.get(BASIC_URL + 'api/user/products', {
+    
+    headers: this.createAuthorizationHeader(),
+    
+    })
+    
+    }
+  
+    getAllProductsByName(name:any): Observable<any>{
+
+      return this.http.get(BASIC_URL + `api/user/search/${name}`, {
+      
+      headers: this.createAuthorizationHeader(),
+      
+      })
+      
+      }
+
+      getAllCatalogs(): Observable<any>{
+
+        return this.http.get(BASIC_URL + 'api/user/catalogs', {
+        
+        headers: this.createAuthorizationHeader(),
+        
+        })
+        
+        }
+      
+        getAllCatalogsByName(name:any): Observable<any>{
+    
+          return this.http.get(BASIC_URL + `api/user/catalog/search/${name}`, {
+          
+          headers: this.createAuthorizationHeader(),
+          
+          })
+          
+          }
+
+      private createAuthorizationHeader(): HttpHeaders {
+    
+        return new HttpHeaders().set(
+        
+        'Authorization', 'Bearer ' + UserStorageService.getToken()
+        
+        )
+        
+        }
+
+}

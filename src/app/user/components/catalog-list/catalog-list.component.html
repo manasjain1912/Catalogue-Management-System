@@ -1,0 +1,47 @@
+<form
+  [formGroup]="searchCatalogForm"
+  class="search-form"
+  (submit)="submitForm()"
+>
+  <mat-form-field appearance="outline" class="search-input">
+    <mat-label>Enter Catalog Name</mat-label>
+
+    <input matInput formControlName="title" />
+
+    <button
+      mat-button
+      matSuffix
+      color="primary"
+      [disabled]="!isMinLength() || searchCatalogForm.invalid"
+    >
+      <mat-icon>search</mat-icon>
+    </button>
+    <mat-error *ngIf="!isMinLength()">
+        Please enter at least 3 characters.
+      </mat-error>
+  </mat-form-field>
+</form>
+
+<div class="catalog-list">
+  <mat-card class="catalog-card" *ngFor="let catalog of catalogs">
+    <div class="catalog-details">
+      <h2 class="catalog-name">{{ catalog.name }}</h2>
+
+      <p class="catalog-description">Active Date: {{ catalog.activeDate | date }}</p>
+
+      <mat-divider></mat-divider>
+
+      <div class="catalog-info">
+        <div class="info-row">
+          <span class="info-label">Catalog ID:</span>
+          <span class="info-value">{{ catalog.id }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">Total Items:</span>
+          <span class="info-value">{{ catalog.totalItems }}</span>
+        </div>
+      </div>
+    </div>
+  </mat-card>
+</div>

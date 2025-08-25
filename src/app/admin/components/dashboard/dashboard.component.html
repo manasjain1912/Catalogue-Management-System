@@ -1,0 +1,89 @@
+<!-- Existing form structure -->
+ <div class= "search-bar-container">    
+<form [formGroup]="searchProductForm" class="search-form" (submit)="submitForm()">
+  <mat-form-field appearance="outline" class="search-input">
+    <mat-label>Enter Keyword to search</mat-label>
+
+    <input matInput formControlName="title" />
+
+    <button
+      mat-button
+      matSuffix
+      color="primary"
+      [disabled]="!isMinLength() || searchProductForm.invalid"
+    >
+      <mat-icon>search</mat-icon>
+    </button>
+    <mat-error *ngIf="!isMinLength()">
+      Please enter at least 3 characters.
+    </mat-error>
+  </mat-form-field>
+  
+</form>
+<form [formGroup]="searchProductFormById" class="search-form" (submit)="submitFormById()">
+  <mat-form-field appearance="outline" class="search-input">
+    <mat-label>Enter Catalog Id to search</mat-label>
+
+    <input matInput formControlName="catalogId" />
+
+    <button
+      mat-button
+      matSuffix
+      color="primary"
+      [disabled]="!isMinLengthId() || searchProductFormById.invalid"
+    >
+      <mat-icon>search</mat-icon>
+    </button>
+    <mat-error *ngIf="!isMinLengthId()">
+      Please enter at least 1 character.
+    </mat-error>
+  </mat-form-field>
+</form>
+</div>
+<!-- Displaying the products with category enum -->
+<div class="product-list">
+  <mat-card class="product-card" *ngFor="let product of products">
+    <div class="product-details">
+      <h2 class="product-name">{{ product.name }}</h2>
+
+      <p class="product-description">{{ product.description }}</p>
+
+      <mat-divider></mat-divider>
+
+      <div class="product-info">
+        <div class="info-row">
+          <span class="info-label">Price:</span>
+          <span class="info-value">₹{{ product.price }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">Category:</span>
+          <!-- Displaying the category enum value -->
+          <span class="info-value">{{ product.category }}</span> <!-- Update field as per your model -->
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">Catalog ID:</span>
+          <span class="info-value">{{ product.catalogId }}</span> <!-- Display catalog ID -->
+        </div>
+
+      </div>
+      
+      <div class="actions">
+      <button mat-raised-button color="primary" *ngIf="isAdmin()" class="edit-button"(click)="openEditDialog(product)">
+        Edit
+      </button>
+        
+  
+        <button
+          mat-raised-button
+          color="warn"
+           *ngIf="isAdmin()" class="delete-button"
+          (click)="deleteProduct(product.id)"
+        >
+          Delete
+        </button>
+      </div>
+    </div>
+  </mat-card>
+</div>

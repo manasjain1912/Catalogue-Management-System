@@ -1,0 +1,46 @@
+<div *ngIf="!isUserLoggedIn && !isAdminLoggedIn"> 
+<mat-toolbar color="primary" class="navbar"> 
+
+<span class="navbar-brand">Catalog Management</span>
+
+<span class="spacer"></span>
+
+<button mat-button routerLink="/signup" routerLinkActive="active">Register</button>
+
+<button mat-button routerLink="/login" routerLinkActive="active">Login</button>
+   
+</mat-toolbar>
+</div>
+<div *ngIf="isUserLoggedIn">
+
+    <mat-toolbar color="primary" class="navbar"> 
+    
+    <span class="navbar-brand">Catalog Management</span>
+    
+    <span class="spacer"></span>
+    
+    <button mat-button routerLink="/user/dashboard" routerLinkActive="active">Products</button>
+    <!-- <button mat-button routerLink="/user/category" routerLinkActive="active">Category</button> -->
+    <!-- <button mat-button routerLink="/user/catalogList" routerLinkActive="active">Catalog List</button> -->
+    <!-- <button mat-button routerLink="/user/profile" routerLinkActive="active">Profile</button> -->
+    <button mat-button routerLinkActive="active" (click)="logout()">Logout</button>    
+</mat-toolbar>
+    </div>
+    <div *ngIf="isAdminLoggedIn">
+
+        <mat-toolbar color="primary" class="navbar"> 
+        
+        <span class="navbar-brand">Catalog Management</span>
+        
+        <span class="spacer"></span>
+        
+        <button mat-button routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</button>
+        <button mat-button routerLink="/admin/catalog" routerLinkActive="active">Add Catalog</button>
+        <button mat-button routerLink="/admin/catalogList" routerLinkActive="active">Catalog List</button>
+        <!-- <button mat-button routerLink="/admin/category" routerLinkActive="active">Category</button> -->
+        <button mat-button routerLink="/admin/product" routerLinkActive="active">Add Product</button>
+        <button mat-button routerLinkActive="active" (click)="logout()">Logout</button>
+    </mat-toolbar>
+
+        </div>
+<router-outlet></router-outlet>

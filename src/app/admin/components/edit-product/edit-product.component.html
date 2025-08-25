@@ -1,0 +1,46 @@
+<h2 mat-dialog-title>Edit Product</h2>
+
+<form [formGroup]="editProductForm" (ngSubmit)="submitForm()" class="edit-product-form">
+  <mat-form-field appearance="outline" class="form-field">
+    <mat-label>Catalog</mat-label>
+    <mat-select formControlName="catalogId" name="catalogId" required>
+      <mat-option *ngFor="let catalog of listOfCatalogs" [value]="catalog.id">
+        {{ catalog.name }} 
+      </mat-option>
+    </mat-select>
+    <mat-error *ngIf="editProductForm.get('catalogId')?.invalid">Please select a catalog.</mat-error>
+  </mat-form-field>
+
+  <mat-form-field class="form-field">
+    <mat-label>Product Name</mat-label>
+    <input matInput formControlName="name">
+    <mat-error *ngIf="editProductForm.get('name')?.invalid">Name is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field class="form-field">
+    <mat-label>Price</mat-label>
+    <input matInput formControlName="price" type="number">
+    <mat-error *ngIf="editProductForm.get('price')?.invalid">Valid price is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field class="form-field">
+    <mat-label>Category</mat-label>
+    <mat-select matInput formControlName="category" name="category">
+    <mat-option *ngFor="let category of categoryList" [value]="category">
+        {{ category }}
+      </mat-option>
+    </mat-select>
+    <mat-error *ngIf="editProductForm.get('category')?.hasError('required')">This input is required!</mat-error>
+  </mat-form-field>
+
+
+  <mat-form-field class="form-field">
+    <mat-label>Description</mat-label>
+    <textarea matInput formControlName="description"></textarea>
+  </mat-form-field>
+
+  <div class="dialog-actions">
+    <button mat-raised-button color="primary" type="submit">Save</button>
+    <button mat-raised-button color="warn" (click)="closeDialog()">Cancel</button>
+  </div>
+</form>

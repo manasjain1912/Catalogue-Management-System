@@ -1,0 +1,78 @@
+/* Search Form */
+.search-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 50px; /* Adds space at the top */
+}
+
+.search-input {
+  width: 100%;
+  max-width: 500px; /* Sets a max-width for the search input */
+}
+
+/* Catalog List */
+.catalog-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* Center the cards */
+  gap: 40px; /* Optional: Use gap for better spacing between cards */
+  margin-top: 20px;
+}
+
+.catalog-card {
+  flex: 1 1 calc(33.33% - 20px); /* Ensure each card takes up 1/4th of the width minus margin */
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  max-width: calc(
+    33.33% - 10px
+  ); /* Set max-width to maintain proper card width */
+}
+
+/* Catalog Details */
+.catalog-details {
+  padding: 10px;
+}
+
+.catalog-name {
+  font-size: 18px;
+  font-weight: bold;
+  color: #0022fc;
+  margin-bottom: 8px;
+}
+
+.catalog-info {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.info-row {
+  flex: 0 0 50%;
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.info-label {
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+.info-value {
+  font-weight: bold;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.delete-button {
+  color: red;
+  background-color: transparent;
+}
