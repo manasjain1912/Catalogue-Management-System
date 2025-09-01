@@ -8,7 +8,7 @@ Admins can manage catalogs, categories, and products, while users can browse and
 
 ## Features
 
-### 1. Admin Login/Signup
+### 1. Admin Login
 Admins can register and log in to manage catalogs and products.  
 <!-- ![Admin Login Screenshot](screenshots/admin-login.png) -->
 
